@@ -1,0 +1,14 @@
+# PDF.js ships ES modules as .mjs. Many Apache installs (including XAMPP)
+# omit a MIME mapping for .mjs, which causes browsers to refuse module
+# scripts and leave the viewer chrome empty with no document loaded.
+<IfModule mod_mime.c>
+	AddType text/javascript .mjs
+	AddType application/wasm .wasm
+</IfModule>
+
+# Avoid sticky caches of previously mis-typed .mjs responses.
+<IfModule mod_headers.c>
+	<FilesMatch "\.mjs$">
+		Header set Cache-Control "public, max-age=0, must-revalidate"
+	</FilesMatch>
+</IfModule>

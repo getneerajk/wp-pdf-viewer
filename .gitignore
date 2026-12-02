@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Build / packaging artifacts
+*.zip
+*.tar.gz
+dist/
+node_modules/
+
+# Source maps (not needed at runtime)
+**/*.map
+
+# Local / tooling
+.phpunit.result.cache
+vendor/
+.env
+.env.*

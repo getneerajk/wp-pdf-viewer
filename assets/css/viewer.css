@@ -1,0 +1,81 @@
+/**
+ * WP PDF Viewer – page & embed styles (light theme).
+ */
+
+.spv-viewer-wrap.spv-page,
+.spv-viewer-wrap.spv-embed {
+	position: relative;
+	width: 100%;
+	max-width: 100%;
+	margin: 1rem auto;
+	background: #f4f4f5;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	overflow: hidden;
+}
+
+.spv-viewer-wrap.spv-has-fit-width {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.spv-page .spv-viewer-iframe,
+.spv-embed .spv-viewer-iframe {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	background: #f4f4f5;
+}
+
+/* Dedicated viewer WordPress page (slug is editable). */
+body.spv-is-viewer-page .spv-viewer-wrap.spv-page {
+	margin: 0 auto;
+	min-height: 70vh;
+	border: 0;
+}
+
+body.spv-is-viewer-page .spv-page .spv-viewer-iframe {
+	min-height: 70vh;
+}
+
+.spv-viewer-message {
+	position: absolute;
+	left: 50%;
+	bottom: 1.25rem;
+	transform: translateX(-50%);
+	z-index: 5;
+	max-width: min(90%, 32rem);
+	padding: 0.65rem 1rem;
+	border-radius: 0.35rem;
+	background: #ffffff;
+	color: #1c1c1e;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	font-size: 0.875rem;
+	line-height: 1.4;
+	text-align: center;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+	pointer-events: none;
+}
+
+.spv-viewer-message[hidden] {
+	display: none !important;
+}
+
+.spv-viewer-error {
+	margin: 1rem 0;
+	padding: 0.85rem 1rem;
+	border-left: 4px solid #b32d2e;
+	background: #fcf0f1;
+	color: #3c434a;
+}
+
+@media (max-width: 782px) {
+	.spv-viewer-wrap.spv-embed,
+	.spv-viewer-wrap.spv-page {
+		margin: 0.75rem auto;
+	}
+
+	.spv-embed .spv-viewer-iframe,
+	.spv-page .spv-viewer-iframe {
+		min-height: 60vh;
+	}
+}

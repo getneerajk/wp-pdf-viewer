@@ -1,0 +1,33 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "WP PDF Viewer",
+		"description": "Install and open WP PDF Viewer in WordPress Playground.",
+		"author": "getneerajk",
+		"categories": ["pdf", "viewer", "media"]
+	},
+	"landingPage": "/wp-admin/upload.php?page=spv-url-generator",
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/getneerajk/wp-pdf-viewer",
+				"ref": "v1.0.0",
+				"refType": "tag"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "wp-pdf-viewer"
+			}
+		}
+	]
+}

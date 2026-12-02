@@ -1,0 +1,55 @@
+/**
+ * WP PDF Viewer – admin URL generator styles.
+ */
+
+.spv-url-generator__viewer-page {
+	margin: 0.5rem 0 1.25rem;
+}
+
+.spv-url-generator__file-row {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0 0 0.35rem;
+}
+
+.spv-url-generator__file-label {
+	font-weight: 600;
+}
+
+.spv-url-generator__result {
+	margin-top: 2rem;
+	padding: 1.25rem 1.5rem;
+	max-width: 860px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.spv-url-generator__result h2 {
+	margin-top: 0;
+}
+
+.spv-url-generator__field {
+	margin: 0 0 1rem;
+}
+
+.spv-url-generator__field label {
+	display: block;
+	margin-bottom: 0.35rem;
+}
+
+.spv-url-generator__copy-row {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+}
+
+.spv-url-generator__copy-row input {
+	flex: 1 1 auto;
+}
+
+.spv-url-generator__copy-row .button {
+	flex: 0 0 auto;
+	min-width: 4.5rem;
+}
