@@ -241,8 +241,42 @@ function waitFrames(frames = 1) {
 let ignoreResizeUntil = 0;
 
 /**
- * Apply page-fit, lock the numeric scale, and tell the parent the page width
- * so the WordPress wrapper can match the fitted layout.
+ * Read layout settings passed from WordPress on the viewer URL.
+ *
+ * @return {{zoom: string, widthMode: string}}
+ */
+function readLayoutSettings() {
+	const allowedZoom = {
+		auto: true,
+		'page-actual': true,
+		'page-fit': true,
+		'page-width': true,
+		'0.5': true,
+		'0.75': true,
+		'1': true,
+		'1.25': true,
+		'1.5': true,
+		'2': true,
+	};
+
+	let zoom = 'page-fit';
+	let widthMode = 'fit';
+
+	try {
+		const params = new URLSearchParams(window.location.search);
+		const z = params.get('spvzoom') || 'page-fit';
+		zoom = allowedZoom[z] ? z : 'page-fit';
+		widthMode = params.get('spvwidth') || 'fit';
+	} catch (err) {
+		// Keep defaults.
+	}
+
+	return { zoom, widthMode };
+}
+
+/**
+ * Apply configured zoom, optionally lock scale, and tell the parent the page
+ * width when width mode is `fit`.
  *
  * @param {object} app PDFViewerApplication.
  * @param {{resetParent?: boolean}} [opts] Options.
@@ -254,12 +288,15 @@ async function syncPageFitLayout(app, opts = {}) {
 		return;
 	}
 
-	if (opts.resetParent) {
+	const { zoom, widthMode } = readLayoutSettings();
+	const hugWidth = widthMode === 'fit';
+
+	if (opts.resetParent && hugWidth) {
 		postToParent('page-fit-reset');
 		await new Promise((r) => setTimeout(r, 40));
 	}
 
-	viewer.currentScaleValue = 'page-fit';
+	viewer.currentScaleValue = zoom;
 	await waitFrames(2);
 
 	const pageView = viewer.getPageView(Math.max(0, (viewer.currentPageNumber || 1) - 1));
@@ -269,13 +306,16 @@ async function syncPageFitLayout(app, opts = {}) {
 	}
 
 	const numericScale = viewer.currentScale;
-	if (Number.isFinite(numericScale) && numericScale > 0) {
-		// Lock the scale factor (1 = 100%). Setting a percentage string here
-		// would be interpreted as an absolute scale and blow up the zoom.
+	if (hugWidth && Number.isFinite(numericScale) && numericScale > 0) {
+		// Lock the scale factor (1 = 100%) so shrinking the parent does not re-fit.
 		viewer.currentScale = numericScale;
 	}
 
 	await waitFrames(1);
+
+	if (!hugWidth) {
+		return;
+	}
 
 	const rect = pageEl.getBoundingClientRect();
 	const width = Math.ceil(rect.width);

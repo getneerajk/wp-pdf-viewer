@@ -59,6 +59,13 @@ final class SPV_Plugin {
 	public $admin_url_generator;
 
 	/**
+	 * Plugin settings.
+	 *
+	 * @var SPV_Settings
+	 */
+	public $settings;
+
+	/**
 	 * Get singleton instance.
 	 *
 	 * @return self
@@ -80,6 +87,7 @@ final class SPV_Plugin {
 		$this->shortcode           = new SPV_Shortcode( $this->document, $this->assets );
 		$this->viewer_page         = new SPV_Viewer_Page();
 		$this->admin_url_generator = new SPV_Admin_URL_Generator( $this->document, $this->viewer_page );
+		$this->settings            = new SPV_Settings();
 
 		add_action( 'init', array( $this, 'init' ) );
 		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
@@ -95,6 +103,7 @@ final class SPV_Plugin {
 		$this->shortcode->register();
 		$this->assets->register();
 		$this->admin_url_generator->register();
+		$this->settings->register();
 	}
 
 	/**

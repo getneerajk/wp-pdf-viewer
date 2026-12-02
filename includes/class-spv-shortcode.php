@@ -68,7 +68,7 @@ class SPV_Shortcode {
 			array(
 				'file'    => '',
 				'height'  => '',
-				'width'   => '100%',
+				'width'   => '',
 				'page'    => '',
 				'section' => '',
 				'title'   => '',
@@ -118,17 +118,31 @@ class SPV_Shortcode {
 		$default_height = $is_viewer_page ? '100vh' : '800px';
 		$height_raw     = '' !== trim( (string) $atts['height'] ) ? (string) $atts['height'] : $default_height;
 		$height         = $this->sanitize_css_size( $height_raw, $default_height );
-		$width          = $this->sanitize_css_size( (string) $atts['width'], '100%' );
 		$class          = $is_viewer_page ? 'spv-page' : 'spv-embed';
+
+		$settings_width = class_exists( 'SPV_Settings' ) ? SPV_Settings::viewer_width() : 'fit';
+		$width_attr     = trim( (string) $atts['width'] );
+		$width_mode     = 'fixed';
+		$width          = '100%';
+
+		if ( '' !== $width_attr ) {
+			$width = $this->sanitize_css_size( $width_attr, '100%' );
+		} elseif ( 'fit' === $settings_width ) {
+			$width_mode = 'fit';
+			$width      = '100%';
+		} else {
+			$width = $this->sanitize_css_size( $settings_width, '100%' );
+		}
 
 		return $this->assets->render_iframe(
 			$resolved,
 			$page,
 			$section,
 			array(
-				'height' => $height,
-				'width'  => $width,
-				'class'  => $class,
+				'height'     => $height,
+				'width'      => $width,
+				'width_mode' => $width_mode,
+				'class'      => $class,
 			)
 		);
 	}

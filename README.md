@@ -93,6 +93,26 @@ When an attribute is omitted, matching URL query args are used.
 
 The section title is added as `section=` so the viewer can jump to that heading.
 
+### Viewer settings
+
+**Settings → PDF Viewer**
+
+Layout:
+
+- **Default zoom** — Automatic, Page Fit, Page Width, Actual Size, or a percent
+- **Viewer width** — `fit` (match rendered page), `100%`, or a CSS size like `900px`
+
+Toolbar toggles:
+
+- Find in document
+- Page number (and previous/next)
+- Zoom out / Zoom in / Zoom dropdown
+- Highlight / Text / Draw
+- Tools menu
+- Print / Save (Download)
+
+**Manage / Add pages** is always removed from the viewer.
+
 ## Section matching
 
 1. `pdfpage` only → open that page  
@@ -107,6 +127,20 @@ Partial titles work as case-insensitive substrings (not fuzzy keyword search). W
 - Zoom: **Page Fit**
 - Theme: **Light**
 - Viewer width hugs the fitted page width on the front end
+
+## Changelog
+
+### 1.0.1
+
+- Settings → PDF Viewer for default zoom, viewer width, and toolbar toggles
+- Print and Save/Download toggles; Manage/Add pages always removed
+- Width mode `fit` hugs the rendered page (shortcode `width` still overrides)
+
+### 1.0.0
+
+- Initial release with PDF.js 6.5.438, viewer page, shortcode, and deep links
+- Media → PDF URL Generator
+- Light theme and Apache `.mjs` MIME fix
 
 ## License
 

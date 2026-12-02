@@ -136,6 +136,13 @@ class SPV_Assets {
 		// attachment URL contains reserved characters.
 		$src = SPV_PLUGIN_URL . 'pdfjs/web/viewer.html?file=' . rawurlencode( $pdf_url );
 
+		// Toolbar / layout settings from Settings → PDF Viewer.
+		if ( class_exists( 'SPV_Settings' ) ) {
+			$src .= '&spvui=' . rawurlencode( SPV_Settings::query_value() );
+			$src .= '&spvzoom=' . rawurlencode( SPV_Settings::default_zoom() );
+			$src .= '&spvwidth=' . rawurlencode( SPV_Settings::viewer_width() );
+		}
+
 		$hash_parts = array();
 
 		if ( null !== $page && $page > 0 ) {
@@ -208,6 +215,17 @@ class SPV_Assets {
 			? $document['title']
 			: __( 'PDF Viewer', 'wp-pdf-viewer' );
 
+		$width_mode = isset( $attrs['width_mode'] ) ? (string) $attrs['width_mode'] : 'fit';
+		if ( 'fit' !== $width_mode ) {
+			$width_mode = 'fixed';
+		}
+
+		$wrap_style = '';
+		if ( 'fixed' === $width_mode && '100%' !== $width ) {
+			$wrap_style = sprintf( 'width:%s;max-width:100%%;margin-left:auto;margin-right:auto;', esc_attr( $width ) );
+			$width      = '100%';
+		}
+
 		$style = sprintf(
 			'width:%s;height:%s;border:0;',
 			esc_attr( $width ),
@@ -215,6 +233,9 @@ class SPV_Assets {
 		);
 
 		$wrapper_classes = array( 'spv-viewer-wrap', sanitize_html_class( $class ) );
+		if ( 'fit' === $width_mode ) {
+			$wrapper_classes[] = 'spv-width-fit';
+		}
 
 		ob_start();
 		?>
@@ -225,6 +246,10 @@ class SPV_Assets {
 			data-spv-filesize="<?php echo esc_attr( (string) ( $document['filesize'] ?? 0 ) ); ?>"
 			data-spv-page="<?php echo esc_attr( null !== $page ? (string) $page : '' ); ?>"
 			data-spv-section="<?php echo esc_attr( null !== $section ? $section : '' ); ?>"
+			data-spv-width-mode="<?php echo esc_attr( $width_mode ); ?>"
+			<?php if ( '' !== $wrap_style ) : ?>
+				style="<?php echo esc_attr( $wrap_style ); ?>"
+			<?php endif; ?>
 		>
 			<iframe
 				class="spv-viewer-iframe"

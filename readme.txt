@@ -4,7 +4,7 @@ Tags: pdf, pdf.js, viewer, embed, shortcode
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,7 @@ WP PDF Viewer embeds Mozilla PDF.js on your WordPress site. On activation it cre
 * Prefers PDF bookmarks / named destinations when available
 * Conditional asset loading
 * Graceful error handling for missing, non-PDF, scanned, and password-protected files
+* Settings → PDF Viewer for default zoom, viewer width, and toolbar toggles (including Print and Save)
 
 = Shortcode =
 
@@ -79,6 +80,11 @@ PDF.js blocks cross-origin file URLs in the generic viewer for security. Use Med
 Not until text is extractable. The viewer shows a clear message when no text is available. OCR can be added later.
 
 == Changelog ==
+
+= 1.0.1 =
+* Settings → PDF Viewer: default zoom, viewer width, and toolbar toggles.
+* Toggle Print and Save/Download; Manage/Add pages remains removed.
+* Width `fit` hugs the rendered page; shortcode `width` still overrides when set.
 
 = 1.0.0 =
 * Initial release: PDF.js 6.5.438 viewer, WordPress page + shortcode, page/section deep links.

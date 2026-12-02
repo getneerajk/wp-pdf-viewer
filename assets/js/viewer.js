@@ -112,10 +112,16 @@
 			case 'section-found':
 				break;
 			case 'page-fit-reset':
-				resetFitWidth(wrap);
+				if (wrap.getAttribute('data-spv-width-mode') === 'fit') {
+					resetFitWidth(wrap);
+				}
 				break;
 			case 'page-fit-size':
-				if (typeof data.width === 'number' && data.width > 0) {
+				if (
+					wrap.getAttribute('data-spv-width-mode') === 'fit' &&
+					typeof data.width === 'number' &&
+					data.width > 0
+				) {
 					applyFitWidth(wrap, data.width);
 				}
 				break;

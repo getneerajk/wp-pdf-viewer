@@ -5,10 +5,38 @@
  * before PDFViewerApplication.run(). CSP blocks inline scripts, so this file
  * must remain external.
  *
+ * Reads optional `spvzoom` query param from WordPress settings.
+ *
  * @package WP_PDF_Viewer
  */
 (function () {
 	'use strict';
+
+	const ALLOWED_ZOOM = {
+		auto: true,
+		'page-actual': true,
+		'page-fit': true,
+		'page-width': true,
+		'0.5': true,
+		'0.75': true,
+		'1': true,
+		'1.25': true,
+		'1.5': true,
+		'2': true,
+	};
+
+	/**
+	 * @return {string}
+	 */
+	function readZoom() {
+		try {
+			const params = new URLSearchParams(window.location.search);
+			const zoom = params.get('spvzoom') || 'page-fit';
+			return ALLOWED_ZOOM[zoom] ? zoom : 'page-fit';
+		} catch (err) {
+			return 'page-fit';
+		}
+	}
 
 	document.addEventListener(
 		'webviewerloaded',
@@ -22,10 +50,8 @@
 			}
 
 			options.setAll({
-				// Ignore localStorage prefs so site defaults always apply.
 				disablePreferences: true,
-				defaultZoomValue: 'page-fit',
-				// 0 = auto, 1 = light, 2 = dark
+				defaultZoomValue: readZoom(),
 				viewerCssTheme: 1,
 			});
 		},
